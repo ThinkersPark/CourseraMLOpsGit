@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run FastAPI app",
+      "type": "shell",
+      "command": "run_api.bat",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Build image",
+      "type": "shell",
+      "command": "docker build -t mlops-api:test .",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Run container",
+      "type": "shell",
+      "command": "docker run --rm --name mlops-api-test -p 8080:8080 mlops-api:test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Stop container",
+      "type": "shell",
+      "command": "docker stop mlops-api-test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+    ,
+    {
+      "label": "Docker: Test container",
+      "type": "shell",
+      "command": "run_docker_test.bat",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

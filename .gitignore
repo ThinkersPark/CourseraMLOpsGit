@@ -1,0 +1,14 @@
+/venv/
+/.venv/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+**/courseraLab/
+**/images_uploaded/
+**/images_with_boxes/
+**/papers/
+/tests/
+/mlops-source.zip
+/MLOpsIntro.py
+/MLOpsLab1.ipynb
