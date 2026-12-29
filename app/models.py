@@ -1,10 +1,6 @@
 
 # Object detection models and utility functions for YOLOV3 model.
 
-# cd "C:\Users\Oliwia Kozlowska\Python\MLOps"
-# .\venv\Scripts\python.exe app\models.py
-
-
 import os
 import cv2
 

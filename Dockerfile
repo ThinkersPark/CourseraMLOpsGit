@@ -22,6 +22,10 @@ COPY requirements.txt ./
 # Install Python dependencies
 RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
 
+# Install model dependencies
+RUN python -c "import cv2, cvlib as cv, numpy as np; cv.detect_common_objects(np.zeros((416,416,3), dtype=np.uint8), model='yolov3-tiny', confidence=0.5)"
+# RUN python -c "import cv2, cvlib as cv, numpy as np; img=np.zeros((416,416,3), dtype=np.uint8); cv.detect_common_objects(img, model='yolov3-tiny', confidence=0.5); cv.detect_common_objects(img, model='yolov3', confidence=0.5)"
+
 # Copy the rest of the project
 COPY . .
 
